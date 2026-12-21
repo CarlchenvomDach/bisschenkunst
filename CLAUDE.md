@@ -8,6 +8,14 @@ Gestaltung: schlicht, schwarz auf weiß. Der Schriftzug wird so gesetzt: **BISS*
 *chen* klein und dünn, „Kunst“ groß und blass im Hintergrund (siehe `style.css`, Abschnitt
 „Schriftzug“). Keine Daten oder Fotos von Patientinnen und Patienten ohne schriftliches Einverständnis.
 
+## Aktueller Stand: Baustelle
+
+- Auf `main` (wird veröffentlicht) liegt nur die einfache Seite „Hier entsteht eine neue Website“.
+- Das eigentliche Design liegt im Zweig **`entwurf`**. Dort und in einer privaten Vorschau
+  (Artifact) wird gearbeitet. Der Zweig `entwurf` wird nicht veröffentlicht.
+- Nichts aus `entwurf` auf `main` übernehmen, bis die Besitzerin ausdrücklich „push“ bzw. „online
+  stellen“ sagt. Grund: Das Impressum ist noch nicht geklärt (keine private Wohnadresse ins Internet).
+
 ## Technik (nicht ändern)
 
 - Reines statisches HTML und CSS. Keine Frameworks, kein Build-Schritt, kein JavaScript-Paketmanager.
