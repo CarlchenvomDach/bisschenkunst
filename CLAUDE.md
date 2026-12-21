@@ -14,6 +14,11 @@ Gestaltung: schlicht, schwarz auf weiß. Der Schriftzug wird so gesetzt: **BISS*
 - Veröffentlicht wird mit GitHub Pages: „Deploy from a branch“, Zweig `main`, Ordner `/` (root).
 - Die Datei `CNAME` enthält `bisschenkunst.at`. Nicht ändern, nicht löschen, sonst ist die Domain weg.
 - Die leere Datei `.nojekyll` muss bleiben.
+- **Schriften immer lokal** aus dem Ordner `fonts/` einbinden (per `@font-face` in `style.css`).
+  **Nie Google Fonts** oder andere externe Schrift-Dienste verwenden, auch nicht per Link oder `@import`.
+  Neue Schriften als `.woff2`-Datei mit Lizenzdatei in `fonts/` legen.
+- Auch sonst nichts von fremden Servern nachladen (keine externen Skripte, Bilder, Videos oder
+  Karten), ohne vorher zu fragen.
 - Keine Repository-Einstellungen ändern.
 
 ## Das Repository ist öffentlich
