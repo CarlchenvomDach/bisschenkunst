@@ -190,6 +190,30 @@ img { max-width: 100%; display: block; }
   margin: 0 0 1.5rem;
 }
 
+/* ---------- Impressum ---------- */
+.klein { font-size: 0.9rem; color: #555; }
+.entwurf {
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--text);
+  background: var(--flaeche);
+  font-size: 0.95rem;
+}
+.angaben { margin: 2rem 0 0; }
+.angaben dt {
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+.angaben dd { margin: 0.2rem 0 0; }
+.angaben a { color: var(--text); }
+.luecke {
+  background: #fff3c4;
+  border-bottom: 1px dashed #a08300;
+  padding: 0 0.25rem;
+  color: #5c4a00;
+}
+
 /* ---------- Fußzeile ---------- */
 .fuss {
   border-top: 1px solid #e6e4df;
