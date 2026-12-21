@@ -1,21 +1,216 @@
+/* Schriften liegen im Repository (keine Verbindung zu Google & Co.) */
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/oswald-latin-200-normal.woff2") format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/oswald-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/oswald-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Farben und Grundwerte – hier lässt sich das Aussehen zentral ändern */
+:root {
+  --text: #151515;
+  --hintergrund: #ffffff;
+  --flaeche: #f4f3f0;
+  --kunst: rgba(0, 0, 0, 0.07);
+  --breite: 60rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--hintergrund);
+}
+
+h1, h2, h3 { font-family: "Oswald", "Arial Narrow", sans-serif; }
+img { max-width: 100%; display: block; }
+
+/* ---------- Schriftzug BISSchen Kunst ---------- */
+.wortmarke {
+  position: relative;
+  margin: 0;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.wortmarke .biss {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.wortmarke .chen {
+  font-weight: 200;
+  font-size: 0.42em;
+  letter-spacing: 0.06em;
+  margin-left: 0.04em;
+}
+.wortmarke .kunst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -42%);
+  font-weight: 500;
+  font-size: 2.3em;
+  letter-spacing: 0.04em;
+  color: var(--kunst);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Startbild ---------- */
+.start {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-top: clamp(2.5rem, 7vh, 5rem);
+}
+.start .wortmarke { font-size: clamp(3.5rem, 11vw, 8.5rem); }
+.start .bild {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: system-ui, sans-serif;
-  background: #f6f4f0;
-  color: #222;
-  text-align: center;
+}
+.start .bild img {
+  width: min(100%, 75rem);
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* weißer Bildhintergrund verschmilzt mit der Seite */
+}
+.weiter {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.5rem;
+  opacity: 0.6;
+}
+.weiter:hover { opacity: 1; }
+
+/* ---------- Die zwei Menüpunkte ---------- */
+.auswahl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+}
+.punkt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 22rem;
+  padding: 3rem 1.5rem;
+  background: var(--flaeche);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.punkt:hover { background: #ebe9e4; }
+.punkt .vor {
+  font-family: "Oswald", sans-serif;
+  font-weight: 200;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+}
+.punkt .wortmarke { font-size: 3.5rem; }
+.punkt--gross .wortmarke { font-size: 5.5rem; }
+.punkt .fuer {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-main {
-  padding: 2rem;
-  max-width: 40rem;
+/* ---------- Unterseiten ---------- */
+.kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e6e4df;
+}
+.kopf .wortmarke { font-size: 2.4rem; }
+.kopf a { color: var(--text); text-decoration: none; }
+.menu { display: flex; gap: 2rem; }
+.menu a {
+  font-family: "Oswald", sans-serif;
+  font-weight: 200;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid transparent;
+}
+.menu a b { font-weight: 700; }
+.menu a:hover,
+.menu a[aria-current="page"] { border-bottom-color: var(--text); }
+
+.inhalt {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+}
+.inhalt h1 {
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
 }
 
-h1 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+/* ---------- Fußzeile ---------- */
+.fuss {
+  border-top: 1px solid #e6e4df;
+  padding: 2.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+.fuss .wortmarke { font-size: 1.8rem; }
+.fuss a { color: var(--text); }
+.fuss a.zuhause { text-decoration: none; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 44rem) {
+  .start .bild img { width: 160%; max-width: none; }
+  .auswahl { grid-template-columns: 1fr; padding: 3rem 1rem 4rem; gap: 1rem; }
+  .punkt { min-height: 16rem; }
+  .punkt .wortmarke { font-size: 3rem; }
+  .punkt--gross .wortmarke { font-size: 4.25rem; }
+  .kopf { flex-direction: column; padding: 1.25rem; }
+  .fuss { flex-direction: column; text-align: center; }
 }
